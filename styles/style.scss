@@ -1,0 +1,208 @@
+$Blue-500: hsl(223, 87%, 63%);
+$Blue-200: hsl(223, 100%, 88%);
+$Red-400: hsl(354, 100%, 66%);
+$Gray-400: hsl(0, 0%, 59%);
+$Blue-950: hsl(209, 33%, 12%);
+$font-Libre-Franklin: "Libre Franklin", sans-serif;
+
+@mixin content-center($direction: column, $justify: center, $align: center) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+@mixin respond-to($breakpoint) {
+  @if ($breakpoint == desktop) {
+    @media (min-width: 62rem) {@content}
+  }
+}
+
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+body {
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  @include content-center();
+  font-family: $font-Libre-Franklin;
+}
+
+.page {
+  width: 85%;
+  max-width: 600px;
+  margin: 3rem 0;
+  @include content-center();
+  gap: 2rem;
+
+  &__header {
+    width: 100%;
+    margin-top: 3rem;
+    @include content-center();
+  }
+
+  &__logo {
+    width: 50px;
+    @include respond-to(desktop) {
+      width: 70px;
+    }
+  }
+
+  &__main {
+    width: 100%;
+    @include content-center();
+    gap: 2rem;
+  }
+
+  &__hero {
+    width: 100%;
+    @include content-center();
+    gap: 1.2rem;
+  }
+
+  &__title {
+    color: $Gray-400;
+    font-weight: 300;
+    @include respond-to(desktop) {
+      font-size: 2.4rem;
+    }
+  }
+  
+  &__title--strong {
+    color: initial;
+    font-weight: 700;
+  }
+  
+  &__subtitle {
+    font-size: 0.8rem;
+    font-weight: 300;
+    @include respond-to(desktop) {
+      font-size: 1rem;
+    }
+  }
+
+  &__form {
+    width: 100%;
+    padding: 0 1rem;
+    @include content-center();
+    @include respond-to(desktop) {
+      flex-direction: row;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      align-items: start;
+    }
+  }
+  
+  &__form-group {
+    width: 100%;
+    @include content-center();
+    gap: 0.5rem;
+    @include respond-to(desktop) {
+      flex: 2.6;
+    }
+  }
+  
+  &__input {
+    width: 100%;
+    padding: 12px 24px;
+    border-radius: 24px;
+    border: 1px solid $Blue-200;
+    outline: none;
+  }
+  
+  &__input-error {
+    border: 1px solid $Red-400;
+  }
+  
+  &__error-message {
+    color: $Red-400;
+    font-size: 0.7rem;
+    margin-bottom: 2rem;
+    @include respond-to(desktop) {
+      margin-left: 1.5rem;
+      align-self: start;
+    }
+  }
+
+  &__button {
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 24px;
+    font-weight: 300;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #fff;
+    background-color: $Blue-500;
+    border: none;
+    outline: none;
+    box-shadow: 0 6px 10px darken($color: $Blue-200, $amount: 1);
+    @include respond-to(desktop) {
+      flex: 1;
+    }
+  }
+
+  &__button:hover {
+    cursor: pointer;
+    opacity: 0.8;
+  }
+
+  &__dashboard {
+    width: 100%;
+  }
+}
+
+.footer {
+  width: 100%;
+  margin-top: 5rem;
+  @include content-center();
+  gap: 2rem;
+  @include respond-to(desktop) {
+    margin-top: 2rem;
+  }
+  
+  &__list {
+    @include content-center(row, center, center);
+    gap: 1rem;
+    list-style: none;
+  }
+  
+  &__item {
+    width: 35px;
+    height: 35px;
+    @include content-center();
+    border: 1px solid $Blue-200;
+    border-radius: 50%;
+  }
+
+  &__item:hover {
+    cursor: pointer;
+    background-color: $Blue-500;
+  }
+  
+  &__item:hover i {
+    cursor: pointer;
+    color: #fff;
+  }
+  
+  &__copyright {
+    color: $Gray-400;
+    font-size: 0.8rem;
+  }
+  
+}
+
+i {
+  color: $Blue-500;
+}

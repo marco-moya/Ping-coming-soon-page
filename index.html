@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Frontend Mentor | Ping coming soon page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/style.css">
+  
+</head>
+<body>
+  <div class="page">
+    <header class="page__header">
+      <img class="page__logo" src="images/logo.svg" alt="Ping logo">
+    </header>
+    <main class="page__main">
+      <section class="page__hero">
+        <h1 class="page__title">We are launching <strong class="page__title--strong">soon!</strong></h1>
+        <p class="page__subtitle">Subscribe and get notified</p>
+      </section>
+      <form class="page__form" id="form">
+        <div class="page__form-group">
+          <input class="page__input" type="email" name="email" placeholder="Your email address..." id="email">
+          <p class="page__error-message"><em id="error-message"></em></p>
+        </div>
+        <button class="page__button" type="submit" id="button">Notify Me</button>
+      </form>
+      <section class="dashboard">
+        <img class="dashboard__image" src="images/illustration-dashboard.png" alt="Dashboard illustration">
+      </section>
+    </main>
+    <footer class="footer">
+      <nav class="footer__social">
+        <ul class="footer__list">
+          <li class="footer__item"><a href="#"><i class="fa-brands fa-facebook-f"></i></a></li>
+          <li class="footer__item"><a href="#"><i class="fa-brands fa-twitter"></i></a></li>
+          <li class="footer__item"><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+        </ul>
+      </nav>
+      <p class="footer__copyright">&copy; Copyright Ping. All rights reserved.</p>
+    </footer>
+  </div>
+  <script src="https://kit.fontawesome.com/aaed170742.js" crossorigin="anonymous"></script>
+  <script src="./main.js"></script>
+</body>
+</html>
